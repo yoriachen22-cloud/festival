@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>台日文化祭 | 日台文化祭 2026</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts (繁體中文與日文字體) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- 自訂 Tailwind 設定 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'tw-red': '#B8292F',      // 台灣節慶紅
+                        'jp-indigo': '#263859',   // 日本傳統藍
+                        'festival-gold': '#D4AF37', // 祭典金
+                        'washi-bg': '#F9F6F0',    // 和紙米白底色
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', '"Noto Sans JP"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 平滑捲動 */
+        html {
+            scroll-behavior: smooth;
+        }
+        /* 抽籤搖晃動畫 */
+        @keyframes shake {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-10deg); }
+            50% { transform: rotate(10deg); }
+            75% { transform: rotate(-10deg); }
+        }
+        .animate-shake {
+            animation: shake 0.5s ease-in-out infinite;
+        }
+        /* 和紙紋理背景 */
+        .washi-pattern {
+            background-color: #F9F6F0;
+            background-image: radial-gradient(#d4af3722 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        /* 疊印圖層動畫 */
+        .stamp-layer {
+            opacity: 0;
+            transform: scale(0.95);
+            transform-origin: center;
+            transition: opacity 0.6s ease-out, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .stamp-layer.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+        /* 地圖點位呼吸燈 */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(184, 41, 47, 0.6); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(184, 41, 47, 0); }
+            100% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(184, 41, 47, 0); }
+        }
+        .map-pin-pulse {
+            animation: pulse-ring 2s infinite;
+        }
+    </style>
+</head>
+<body class="washi-pattern text-gray-800 antialiased flex flex-col min-h-screen">
+
+    <!-- 導覽列 -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md shadow-sm border-b border-festival-gold/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2">
+                    <span class="text-2xl">🏮</span>
+                    <span class="font-bold text-xl tracking-wider text-tw-red" data-i18n="site_title">台日文化祭</span>
+                </div>
+
+                <!-- 桌面版導覽連結 -->
+                <nav class="hidden md:flex space-x-8 font-medium text-jp-indigo">
+                    <a href="#about" class="hover:text-tw-red transition" data-i18n="nav_about">關於祭典</a>
+                    <a href="#highlights" class="hover:text-tw-red transition" data-i18n="nav_highlights">活動亮點</a>
+                    <a href="#interactive" class="hover:text-tw-red transition" data-i18n="nav_interactive">互動體驗</a>
+                    <a href="#info" class="hover:text-tw-red transition" data-i18n="nav_info">參觀資訊</a>
+                </nav>
+
+                <!-- 語言切換按鈕 -->
+                <div class="flex items-center space-x-2">
+                    <button id="lang-toggle" onclick="toggleLanguage()" class="flex items-center space-x-1 px-4 py-2 rounded-full border-2 border-jp-indigo text-jp-indigo hover:bg-jp-indigo hover:text-white transition font-bold text-sm shadow-sm">
+                        <span id="lang-icon">🇯🇵</span>
+                        <span id="lang-label">日本語</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主視覺區塊 (Hero Section) -->
+    <section class="relative bg-jp-indigo text-white overflow-hidden">
+        <!-- 裝飾背景圓圈 -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-tw-red rounded-full mix-blend-multiply filter blur-3xl opacity-50"></div>
+        <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-festival-gold rounded-full mix-blend-multiply filter blur-3xl opacity-30"></div>
+        
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-32 text-center">
+            <div class="inline-block px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-festival-gold/50 text-festival-gold font-medium text-sm mb-6 tracking-widest" data-i18n="hero_badge">
+                2026 台北．中正紀念堂
+            </div>
+            <h1 class="text-4xl md:text-6xl font-bold tracking-tight mb-6 leading-tight" data-i18n="hero_title">
+                連結心靈的饗宴<br>台日文化祭 2026
+            </h1>
+            <p class="max-w-2xl mx-auto text-lg md:text-xl text-gray-200 mb-10" data-i18n="hero_subtitle">
+                結合台灣夜市熱情與日本傳統祭典，體驗美食、工藝、音樂與互動遊戲的跨文化盛會。
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#interactive" class="px-8 py-4 rounded-full bg-tw-red hover:bg-red-700 text-white font-bold text-lg shadow-lg transition transform hover:-translate-y-0.5" data-i18n="hero_cta_play">
+                    立即體驗線上抽籤
+                </a>
+                <a href="#highlights" class="px-8 py-4 rounded-full bg-white/10 hover:bg-white/20 border border-white/30 text-white font-bold text-lg transition" data-i18n="hero_cta_more">
+                    探索活動亮點
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 關於祭典 -->
+    <section id="about" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto">
+            <h2 class="text-3xl font-bold text-jp-indigo mb-4" data-i18n="about_title">關於台日文化祭</h2>
+            <div class="w-16 h-1 bg-tw-red mx-auto mb-8 rounded-full"></div>
+            <p class="text-gray-600 text-lg leading-relaxed" data-i18n="about_desc">
+                台日文化祭旨在促進台灣與日本之間的深度交流。在這裡，您可以一邊品嚐道地的章魚燒與珍珠奶茶，一邊欣賞和太鼓與台灣獅陣的精彩共演。我們誠摯邀請您與親友一同前來，感受雙重文化的獨特魅力！
+            </p>
+        </div>
+    </section>
+
+    <!-- 活動亮點 -->
+    <section id="highlights" class="py-16 bg-white border-y border-gray-200/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-jp-indigo mb-4" data-i18n="highlights_title">活動亮點</h2>
+                <div class="w-16 h-1 bg-festival-gold mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- 卡片 1：美食 -->
+                <div class="bg-washi-bg rounded-2xl p-8 shadow-sm border border-festival-gold/20 hover:shadow-md transition">
+                    <div class="text-5xl mb-4">🍜</div>
+                    <h3 class="text-xl font-bold text-tw-red mb-3" data-i18n="card1_title">雙重美食市集</h3>
+                    <p class="text-gray-600 leading-relaxed" data-i18n="card1_desc">
+                        集結超過 50 家台日人氣攤位，從日式拉麵、抹茶甜點到台式鹽酥雞、古早味豆花，一次滿足您的味蕾。
+                    </p>
+                </div>
+
+                <!-- 卡片 2：表演 -->
+                <div class="bg-washi-bg rounded-2xl p-8 shadow-sm border border-festival-gold/20 hover:shadow-md transition">
+                    <div class="text-5xl mb-4">🥁</div>
+                    <h3 class="text-xl font-bold text-tw-red mb-3" data-i18n="card2_title">傳統與現代舞台</h3>
+                    <p class="text-gray-600 leading-relaxed" data-i18n="card2_desc">
+                        特別邀請日本和太鼓團隊與台灣電音三太子同台演出，還有多組台日獨立樂團帶來精彩音樂饗宴。
+                    </p>
+                </div>
+
+                <!-- 卡片 3：手作 -->
+                <div class="bg-washi-bg rounded-2xl p-8 shadow-sm border border-festival-gold/20 hover:shadow-md transition">
+                    <div class="text-5xl mb-4">👘</div>
+                    <h3 class="text-xl font-bold text-tw-red mb-3" data-i18n="card3_title">工藝與浴衣體驗</h3>
+                    <p class="text-gray-600 leading-relaxed" data-i18n="card3_desc">
+                        提供日本浴衣租借拍照、紙傘彩繪、以及台灣藍染手作工作坊，讓您親手帶回獨一無二的紀念品。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 互動體驗區 (線上抽籤) -->
+    <section id="interactive" class="py-16 md:py-24 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div class="bg-white rounded-3xl shadow-xl border-2 border-festival-gold/40 overflow-hidden">
+            <div class="bg-jp-indigo text-white py-6 px-8 text-center">
+                <h2 class="text-2xl md:text-3xl font-bold mb-2" data-i18n="omikuji_title">台日好運抽籤（おみくじ）</h2>
+                <p class="text-gray-300 text-sm md:text-base" data-i18n="omikuji_subtitle">點擊下方按鈕，抽出您今天的祭典幸運籤！</p>
+            </div>
+
+            <div class="p-8 md:p-12 text-center flex flex-col items-center">
+                <!-- 籤筒圖示 -->
+                <div id="omikuji-box" class="text-8xl mb-8 cursor-pointer select-none transition transform hover:scale-105" onclick="drawOmikuji()">
+                    🏺
+                </div>
+
+                <!-- 抽籤按鈕 -->
+                <button id="draw-btn" onclick="drawOmikuji()" class="px-8 py-3 rounded-full bg-tw-red hover:bg-red-700 text-white font-bold text-lg shadow-md transition mb-6" data-i18n="omikuji_btn">
+                    開始抽籤
+                </button>
+
+                <!-- 抽籤結果顯示區 -->
+                <div id="omikuji-result" class="hidden w-full max-w-md bg-washi-bg rounded-2xl p-6 border-2 border-tw-red/30 shadow-inner">
+                    <div class="text-sm font-bold text-gray-500 uppercase tracking-widest mb-1" data-i18n="result_label">您的運勢</div>
+                    <div id="result-rank" class="text-4xl font-bold text-tw-red mb-4">大吉</div>
+                    <p id="result-text" class="text-gray-700 leading-relaxed mb-4"></p>
+                    <div class="text-sm font-medium text-jp-indigo bg-jp-indigo/10 rounded-lg py-2 px-4 inline-block">
+                        <span data-i18n="lucky_food_label">推薦祭典美食：</span>
+                        <span id="result-food" class="font-bold"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 新增：數位集點卡區塊 (スタンプラリー) -->
+        <div class="mt-12 bg-white rounded-3xl shadow-xl border-2 border-festival-gold/40 overflow-hidden">
+            <div class="bg-tw-red text-white py-6 px-8 text-center">
+                <h2 class="text-2xl md:text-3xl font-bold mb-2" data-i18n="stamp_title">互動式祭典地圖 ＆ 疊印集章</h2>
+                <p class="text-red-100 text-sm md:text-base" data-i18n="stamp_subtitle">點擊左側地圖上的 4 個祭典點位模擬參觀蓋章，右側將逐層疊印出完整的限定明信片！</p>
+            </div>
+
+            <div class="p-6 md:p-10">
+                <!-- 集點進度條 -->
+                <div class="mb-8">
+                    <div class="flex justify-between text-sm font-bold text-jp-indigo mb-2">
+                        <span data-i18n="stamp_progress_label">目前進度</span>
+                        <span id="stamp-count-text">0 / 4</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-3.5 overflow-hidden">
+                        <div id="stamp-progress-bar" class="bg-festival-gold h-3.5 rounded-full transition-all duration-500 ease-out" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- 左右雙欄：左側互動地圖 ＋ 右側疊印畫布 -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center mb-8">
+                    <!-- 左側：互動式模擬參觀地圖 -->
+                    <div class="w-full">
+                        <div class="text-center font-bold text-jp-indigo mb-3 text-sm" data-i18n="map_guide">🗝️ 祭典迷宮探索：依序解開 4 道結界關卡</div>
+                        <div class="relative w-full aspect-[4/3] bg-[#EAE3D2] rounded-2xl border-4 border-[#3D2B1F] overflow-hidden shadow-xl">
+                            <!-- 精緻迷宮地圖背景 (SVG) -->
+                            <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 400 300">
+                                <!-- 榻榻米/和紙底紋 -->
+                                <rect x="0" y="0" width="400" height="300" fill="#EAE3D2" />
+                                
+                                <!-- 迷宮木牆與隔間 (營造密室逃脫感) -->
+                                <g stroke="#3D2B1F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                                    <!-- 外框牆 -->
+                                    <rect x="8" y="8" width="384" height="284" rx="8" />
+                                    <!-- 內部隔間牆 (留出通道) -->
+                                    <path d="M 140 8 L 140 90 M 140 140 L 140 185" />
+                                    <path d="M 8 185 L 95 185" />
+                                    <path d="M 140 185 L 250 185" />
+                                    <path d="M 260 115 L 392 115" />
+                                    <path d="M 260 115 L 260 220" />
+                                    <path d="M 200 220 L 200 292" />
+                                </g>
+
+                                <!-- 庭園池塘裝飾 (左上與右下) -->
+                                <ellipse cx="325" cy="60" rx="45" ry="28" fill="#8BA8B7" opacity="0.55" />
+                                <ellipse cx="75" cy="240" rx="35" ry="20" fill="#8BA8B7" opacity="0.45" />
+                                <!-- 石板步道 -->
+                                <g fill="#C9C0AE">
+                                    <rect x="115" y="108" width="12" height="10" rx="3" />
+                                    <rect x="155" y="108" width="12" height="10" rx="3" />
+                                    <rect x="195" y="108" width="12" height="10" rx="3" />
+                                    <rect x="235" y="108" width="12" height="10" rx="3" />
+                                    <rect x="220" y="198" width="12" height="10" rx="3" />
+                                    <rect x="175" y="205" width="12" height="10" rx="3" />
+                                </g>
+
+                                <!-- 密室紅線指引路徑 -->
+                                <path id="maze-path-1" d="M 70 70 Q 130 70 130 115 T 230 115" fill="none" stroke="#B8292F" stroke-width="3" stroke-dasharray="6 4" opacity="0.3" />
+                                <path id="maze-path-2" d="M 325 160 L 325 220" fill="none" stroke="#B8292F" stroke-width="3" stroke-dasharray="6 4" opacity="0.2" />
+                                <path id="maze-path-3" d="M 280 250 L 115 250" fill="none" stroke="#B8292F" stroke-width="3" stroke-dasharray="6 4" opacity="0.2" />
+
+                                <!-- 結界鎖鏈標記 (尚未解鎖時顯示) -->
+                                <g id="gate-stage" opacity="1">
+                                    <line x1="128" y1="95" x2="152" y2="135" stroke="#B8292F" stroke-width="4" />
+                                    <line x1="152" y1="95" x2="128" y2="135" stroke="#B8292F" stroke-width="4" />
+                                    <circle cx="140" cy="115" r="9" fill="#263859" stroke="#D4AF37" stroke-width="2" />
+                                    <text x="140" y="119" text-anchor="middle" font-size="9" fill="#FFF">🔒</text>
+                                </g>
+                                <g id="gate-craft" opacity="1">
+                                    <circle cx="325" cy="115" r="9" fill="#263859" stroke="#D4AF37" stroke-width="2" />
+                                    <text x="325" y="119" text-anchor="middle" font-size="9" fill="#FFF">🔒</text>
+                                </g>
+                                <g id="gate-omikuji" opacity="1">
+                                    <circle cx="200" cy="200" r="9" fill="#263859" stroke="#D4AF37" stroke-width="2" />
+                                    <text x="200" y="204" text-anchor="middle" font-size="9" fill="#FFF">🔒</text>
+                                </g>
+
+                                <!-- 入口鳥居 -->
+                                <rect x="18" y="16" width="26" height="5" fill="#B8292F" />
+                                <rect x="22" y="21" width="4" height="14" fill="#B8292F" />
+                                <rect x="36" y="21" width="4" height="14" fill="#B8292F" />
+                                <text x="31" y="45" text-anchor="middle" font-size="8" font-weight="bold" fill="#B8292F">IN</text>
+                            </svg>
+
+                            <!-- 關卡 1：美食市集 (起點，預設開啟) -->
+                            <button id="stamp-btn-food" onclick="collectStamp('food')" class="absolute top-[22%] left-[12%] flex flex-col items-center group focus:outline-none z-10">
+                                <div id="stamp-icon-food" class="w-12 h-12 md:w-13 md:h-13 rounded-full bg-white border-2 border-tw-red flex items-center justify-center text-2xl shadow-lg transition duration-300 map-pin-pulse">🍜</div>
+                                <span class="mt-1 px-2 py-0.5 rounded-full bg-white/95 text-[10px] font-bold text-jp-indigo shadow border border-gray-300 whitespace-nowrap" data-i18n="stamp_food">1. 美食迷室</span>
+                                <span id="stamp-badge-food" class="hidden absolute -top-2 -right-2 bg-tw-red text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full shadow" data-i18n="stamp_done">已解鎖</span>
+                            </button>
+
+                            <!-- 關卡 2：舞台表演 (右上，需先解開第 1 關) -->
+                            <button id="stamp-btn-stage" onclick="collectStamp('stage')" class="absolute top-[14%] right-[12%] flex flex-col items-center group focus:outline-none opacity-50 cursor-not-allowed z-10" title="請先解開上一關">
+                                <div id="stamp-icon-stage" class="w-12 h-12 md:w-13 md:h-13 rounded-full bg-gray-200 border-2 border-gray-400 flex items-center justify-center text-2xl shadow transition duration-300">🔒</div>
+                                <span class="mt-1 px-2 py-0.5 rounded-full bg-white/95 text-[10px] font-bold text-gray-500 shadow border border-gray-300 whitespace-nowrap" data-i18n="stamp_stage">2. 太鼓密室</span>
+                                <span id="stamp-badge-stage" class="hidden absolute -top-2 -right-2 bg-tw-red text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full shadow" data-i18n="stamp_done">已解鎖</span>
+                            </button>
+
+                            <!-- 關卡 3：工藝體驗 (右下，需先解開第 2 關) -->
+                            <button id="stamp-btn-craft" onclick="collectStamp('craft')" class="absolute bottom-[16%] right-[11%] flex flex-col items-center group focus:outline-none opacity-50 cursor-not-allowed z-10" title="請先解開上一關">
+                                <div id="stamp-icon-craft" class="w-12 h-12 md:w-13 md:h-13 rounded-full bg-gray-200 border-2 border-gray-400 flex items-center justify-center text-2xl shadow transition duration-300">🔒</div>
+                                <span class="mt-1 px-2 py-0.5 rounded-full bg-white/95 text-[10px] font-bold text-gray-500 shadow border border-gray-300 whitespace-nowrap" data-i18n="stamp_craft">3. 工藝暗門</span>
+                                <span id="stamp-badge-craft" class="hidden absolute -top-2 -right-2 bg-tw-red text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full shadow" data-i18n="stamp_done">已解鎖</span>
+                            </button>
+
+                            <!-- 關卡 4：線上抽籤 (左下，最終密室) -->
+                            <button id="stamp-btn-omikuji" onclick="collectStamp('omikuji')" class="absolute bottom-[14%] left-[12%] flex flex-col items-center group focus:outline-none opacity-50 cursor-not-allowed z-10" title="請先解開上一關">
+                                <div id="stamp-icon-omikuji" class="w-12 h-12 md:w-13 md:h-13 rounded-full bg-gray-200 border-2 border-gray-400 flex items-center justify-center text-2xl shadow transition duration-300">🔒</div>
+                                <span class="mt-1 px-2 py-0.5 rounded-full bg-white/95 text-[10px] font-bold text-gray-500 shadow border border-gray-300 whitespace-nowrap" data-i18n="stamp_omikuji">4. 終極籤閣</span>
+                                <span id="stamp-badge-omikuji" class="hidden absolute -top-2 -right-2 bg-tw-red text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full shadow" data-i18n="stamp_done">已解鎖</span>
+                            </button>
+
+                            <!-- 密室逃脫提示訊息框 (取代 alert) -->
+                            <div id="maze-toast" class="hidden absolute bottom-2 left-1/2 -translate-x-1/2 bg-jp-indigo/95 text-white text-xs px-4 py-2 rounded-full shadow-lg border border-festival-gold z-20 whitespace-nowrap transition-opacity duration-300">
+                                提示訊息
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 右側：疊印合成明信片畫布 -->
+                    <div class="w-full flex flex-col items-center">
+                        <div class="text-center font-bold text-jp-indigo mb-3 text-sm" data-i18n="canvas_guide">🎨 疊印明信片預覽（4 層合體）</div>
+                        <div class="relative w-full aspect-[4/3] bg-[#FFFDF9] rounded-2xl border-4 border-double border-festival-gold/60 overflow-hidden shadow-lg p-2">
+                            <!-- 疊印 SVG -->
+                            <svg id="layered-postcard" viewBox="0 0 400 300" class="w-full h-full rounded-xl">
+                                <!-- 空白底圖提示 -->
+                                <rect width="400" height="300" fill="#FAF6EE" />
+                                <g id="empty-hint" opacity="0.35">
+                                    <rect x="20" y="20" width="360" height="260" fill="none" stroke="#999" stroke-width="2" stroke-dasharray="6 6" rx="8" />
+                                    <text x="200" y="145" text-anchor="middle" font-size="14" fill="#666" font-weight="bold">STAMP AREA</text>
+                                    <text x="200" y="168" text-anchor="middle" font-size="12" fill="#888">蓋章後將在此逐層疊印圖案</text>
+                                </g>
+
+                                <!-- 圖層 1 (food)：日本藍天空與金色祥雲 -->
+                                <g id="layer-food" class="stamp-layer">
+                                    <rect x="0" y="0" width="400" height="300" fill="#263859" />
+                                    <circle cx="200" cy="135" r="78" fill="#B8292F" />
+                                    <path d="M 30 90 Q 60 70 90 90 T 150 90" fill="none" stroke="#D4AF37" stroke-width="5" stroke-linecap="round" opacity="0.7" />
+                                    <path d="M 250 75 Q 285 55 320 75 T 380 75" fill="none" stroke="#D4AF37" stroke-width="5" stroke-linecap="round" opacity="0.7" />
+                                </g>
+
+                                <!-- 圖層 2 (stage)：富士山遠景與鳥居／牌樓剪影 -->
+                                <g id="layer-stage" class="stamp-layer">
+                                    <!-- 山形 -->
+                                    <polygon points="0,240 120,120 200,190 290,110 400,240 400,300 0,300" fill="#1B2840" />
+                                    <polygon points="290,110 260,145 278,140 290,152 305,140 320,145" fill="#F9F6F0" opacity="0.9" />
+                                    <!-- 鳥居剪影 -->
+                                    <rect x="135" y="165" width="130" height="10" rx="3" fill="#B8292F" />
+                                    <rect x="148" y="182" width="104" height="7" fill="#B8292F" />
+                                    <rect x="158" y="175" width="10" height="70" fill="#B8292F" />
+                                    <rect x="232" y="175" width="10" height="70" fill="#B8292F" />
+                                </g>
+
+                                <!-- 圖層 3 (craft)：紅燈籠串與節慶彩帶 -->
+                                <g id="layer-craft" class="stamp-layer">
+                                    <path d="M 0 35 Q 200 105 400 35" fill="none" stroke="#D4AF37" stroke-width="2.5" />
+                                    <!-- 左中右燈籠 -->
+                                    <g transform="translate(80, 56)">
+                                        <rect x="-12" y="0" width="24" height="32" rx="10" fill="#E63946" stroke="#D4AF37" stroke-width="2" />
+                                        <line x1="-12" y1="16" x2="12" y2="16" stroke="#D4AF37" stroke-width="1.5" />
+                                    </g>
+                                    <g transform="translate(200, 72)">
+                                        <rect x="-14" y="0" width="28" height="36" rx="12" fill="#E63946" stroke="#D4AF37" stroke-width="2" />
+                                        <line x1="-14" y1="18" x2="14" y2="18" stroke="#D4AF37" stroke-width="1.5" />
+                                    </g>
+                                    <g transform="translate(320, 56)">
+                                        <rect x="-12" y="0" width="24" height="32" rx="10" fill="#E63946" stroke="#D4AF37" stroke-width="2" />
+                                        <line x1="-12" y1="16" x2="12" y2="16" stroke="#D4AF37" stroke-width="1.5" />
+                                    </g>
+                                </g>
+
+                                <!-- 圖層 4 (omikuji)：櫻花花瓣、金色邊框與祭典印記 -->
+                                <g id="layer-omikuji" class="stamp-layer">
+                                    <rect x="10" y="10" width="380" height="280" rx="10" fill="none" stroke="#D4AF37" stroke-width="4" />
+                                    <!-- 櫻花點綴 -->
+                                    <circle cx="55" cy="195" r="6" fill="#FFB7C5" />
+                                    <circle cx="72" cy="180" r="5" fill="#FFC8D6" />
+                                    <circle cx="345" cy="190" r="7" fill="#FFB7C5" />
+                                    <circle cx="330" cy="165" r="4" fill="#FFC8D6" />
+                                    <circle cx="115" cy="240" r="5" fill="#FFB7C5" />
+                                    <circle cx="285" cy="235" r="6" fill="#FFB7C5" />
+                                    <!-- 底部題字 -->
+                                    <rect x="75" y="246" width="250" height="34" rx="17" fill="#F9F6F0" stroke="#D4AF37" stroke-width="2" />
+                                    <text x="200" y="268" text-anchor="middle" font-size="14" font-weight="bold" fill="#263859" letter-spacing="2">台日文化祭 2026</text>
+                                    <!-- 右上角小紅印 -->
+                                    <rect x="338" y="24" width="36" height="36" rx="4" fill="#B8292F" opacity="0.9" />
+                                    <text x="356" y="47" text-anchor="middle" font-size="12" font-weight="bold" fill="#FFFFFF">完遂</text>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 集滿兌換獎勵區 -->
+                <div id="stamp-reward-box" class="hidden bg-festival-gold/15 border-2 border-festival-gold rounded-2xl p-6 text-center mb-4">
+                    <div class="text-4xl mb-2">🎁</div>
+                    <h3 class="text-xl font-bold text-jp-indigo mb-1" data-i18n="reward_title">恭喜集滿 4 點！</h3>
+                    <p class="text-gray-700 text-sm mb-4" data-i18n="reward_desc">請向大會服務台出示此畫面，即可免費兌換「2026 台日文化祭限定明信片與貼紙組」乙份！</p>
+                    <div class="inline-block bg-white px-5 py-2 rounded-lg border border-festival-gold font-mono font-bold text-tw-red tracking-widest shadow-sm">
+                        TWJP-2026-LUCKY
+                    </div>
+                </div>
+
+                <!-- 提示與重置按鈕 -->
+                <div class="flex justify-center">
+                    <button onclick="resetStamps()" class="text-xs text-gray-400 hover:text-tw-red underline transition" data-i18n="stamp_reset">重置集點卡（測試用）</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 參觀資訊 -->
+    <section id="info" class="py-16 bg-jp-indigo/5 border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-jp-indigo mb-2" data-i18n="info_title">參觀資訊</h2>
+                <div class="w-16 h-1 bg-tw-red mx-auto rounded-full"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                <div class="bg-white p-6 rounded-2xl shadow-sm">
+                    <div class="text-2xl mb-2">📅</div>
+                    <h4 class="font-bold text-jp-indigo mb-1" data-i18n="info_date_label">活動日期</h4>
+                    <p class="text-gray-600" data-i18n="info_date_val">2026年12月26日 - 12月27日</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm">
+                    <div class="text-2xl mb-2">📍</div>
+                    <h4 class="font-bold text-jp-indigo mb-1" data-i18n="info_loc_label">活動地點</h4>
+                    <p class="text-gray-600" data-i18n="info_loc_val">台北・中正紀念堂 兩廳院藝文廣場</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm">
+                    <div class="text-2xl mb-2">🎫</div>
+                    <h4 class="font-bold text-jp-indigo mb-1" data-i18n="info_ticket_label">入場費用</h4>
+                    <p class="text-gray-600" data-i18n="info_ticket_val">免費入場（部分手作體驗需酌收材料費）</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 頁尾 -->
+    <footer class="bg-jp-indigo text-gray-300 py-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center text-sm">
+            <p class="mb-2 font-medium text-white" data-i18n="footer_title">台日文化祭 2026 執行委員會</p>
+            <p data-i18n="footer_copy">© 2026 台日文化祭 / 日台文化祭. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- 密室逃脫：互動解謎彈窗 (Modal) -->
+    <div id="puzzle-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+        <div class="relative w-full max-w-md bg-washi-bg rounded-3xl border-4 border-festival-gold shadow-2xl overflow-hidden">
+            <!-- 彈窗標題列 -->
+            <div class="bg-jp-indigo text-white px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <span id="puzzle-emoji" class="text-2xl">🍜</span>
+                    <h3 id="puzzle-title" class="font-bold text-lg">關卡名稱</h3>
+                </div>
+                <button onclick="closePuzzleModal()" class="text-gray-300 hover:text-white text-2xl leading-none focus:outline-none">&times;</button>
+            </div>
+            <!-- 機關主體區域 -->
+            <div class="p-6">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="inline-block px-3 py-1 rounded-full bg-tw-red/10 text-tw-red text-xs font-bold" id="puzzle-badge">密室機關</div>
+                    <!-- 新增：多階段進度顯示 (1/2, 2/2) -->
+                    <div id="puzzle-substep" class="flex items-center space-x-1.5 text-xs font-bold text-jp-indigo"></div>
+                </div>
+                <p id="puzzle-question" class="text-gray-800 font-medium text-sm md:text-base mb-5 leading-relaxed"></p>
+                <!-- 動態渲染不同種類的解謎機關 -->
+                <div id="puzzle-stage" class="mb-4"></div>
+                <!-- 答題回饋訊息 -->
+                <div id="puzzle-feedback" class="hidden mt-4 p-3 rounded-xl text-sm font-bold text-center"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 多語系與互動邏輯腳本 -->
+    <script>
+        // 目前語言狀態 ('zh' 或 'ja')
+        let currentLang = 'zh';
+        // 記錄目前抽中的籤索引，以便切換語言時同步更新籤詩內容
+        let currentFortuneIndex = null;
+
+        // 雙語字典檔
+        const translations = {
+            zh: {
+                site_title: "台日文化祭",
+                nav_about: "關於祭典",
+                nav_highlights: "活動亮點",
+                nav_interactive: "互動體驗",
+                nav_info: "參觀資訊",
+                hero_badge: "2026 台北．中正紀念堂",
+                hero_title: "連結心靈的饗宴<br>台日文化祭 2026",
+                hero_subtitle: "結合台灣夜市熱情與日本傳統祭典，體驗美食、工藝、音樂與互動遊戲的跨文化盛會。",
+                hero_cta_play: "立即體驗線上抽籤",
+                hero_cta_more: "探索活動亮點",
+                about_title: "關於台日文化祭",
+                about_desc: "台日文化祭旨在促進台灣與日本之間的深度交流。在這裡，您可以一邊品嚐道地的章魚燒與珍珠奶茶，一邊欣賞和太鼓與台灣獅陣的精彩共演。我們誠摯邀請您與親友一同前來，感受雙重文化的獨特魅力！",
+                highlights_title: "活動亮點",
+                card1_title: "雙重美食市集",
+                card1_desc: "集結超過 50 家台日人氣攤位，從日式拉麵、抹茶甜點到台式鹽酥雞、古早味豆花，一次滿足您的味蕾。",
+                card2_title: "傳統與現代舞台",
+                card2_desc: "特別邀請日本和太鼓團隊與台灣電音三太子同台演出，還有多組台日獨立樂團帶來精彩音樂饗宴。",
+                card3_title: "工藝與浴衣體驗",
+                card3_desc: "提供日本浴衣租借拍照、紙傘彩繪、以及台灣藍染手作工作坊，讓您親手帶回獨一無二的紀念品。",
+                omikuji_title: "台日好運抽籤（おみくじ）",
+                omikuji_subtitle: "點擊下方按鈕，抽出您今天的祭典幸運籤！",
+                omikuji_btn: "開始抽籤",
+                omikuji_btn_again: "再抽一次",
+                result_label: "您的運勢",
+                lucky_food_label: "推薦祭典美食：",
+                info_title: "參觀資訊",
+                info_date_label: "活動日期",
+                info_date_val: "2026年12月26日 - 12月27日",
+                info_loc_label: "活動地點",
+                info_loc_val: "台北・中正紀念堂 兩廳院藝文廣場",
+                info_ticket_label: "入場費用",
+                info_ticket_val: "免費入場（部分手作體驗需酌收材料費）",
+                footer_title: "台日文化祭 2026 執行委員會",
+                footer_copy: "© 2026 台日文化祭 / 日台文化祭. All rights reserved.",
+                // 集點活動繁中文字
+                stamp_title: "互動式祭典地圖 ＆ 疊印集章",
+                stamp_subtitle: "點擊左側地圖上的 4 個祭典點位模擬參觀蓋章，右側將逐層疊印出完整的限定明信片！",
+                map_guide: "🗺️ 點擊地圖上的點位模擬參觀蓋章",
+                canvas_guide: "🎨 疊印明信片預覽（4 層合體）",
+                stamp_progress_label: "目前進度",
+                stamp_food: "1. 美食市集",
+                stamp_stage: "2. 舞台表演",
+                stamp_craft: "3. 工藝體驗",
+                stamp_omikuji: "4. 線上抽籤",
+                stamp_done: "已蓋章",
+                reward_title: "恭喜集滿 4 點！完整明信片已合成！",
+                reward_desc: "請向大會服務台出示此畫面，即可免費兌換「2026 台日文化祭限定明信片與貼紙組」乙份！",
+                stamp_reset: "重置地圖與集點（測試用）"
+            },
+            ja: {
+                site_title: "日台文化祭",
+                nav_about: "イベントについて",
+                nav_highlights: "見どころ",
+                nav_interactive: "体験コーナー",
+                nav_info: "開催概要",
+                hero_badge: "2026 台北・中正紀念堂",
+                hero_title: "心をつなぐ祭典<br>日台文化祭 2026",
+                hero_subtitle: "台湾夜市の熱気と日本の伝統祭りが融合。グルメ、工芸、音楽、体験ゲームが楽しめるクロスカルチャーイベント。",
+                hero_cta_play: "おみくじを体験する",
+                hero_cta_more: "見どころを見る",
+                about_title: "日台文化祭について",
+                about_desc: "日台文化祭は、日本と台湾のさらなる交流を深めることを目的としています。本場のたこ焼きやタピオカミルクティーを味わいながら、和太鼓と台湾獅子舞の共演を楽しむことができます。ぜひご家族やご友人と一緒にお越しください！",
+                highlights_title: "イベントの見どころ",
+                card1_title: "日台グルメマーケット",
+                card1_desc: "50店舗以上の人気屋台が集結。ラーメンや抹茶スイーツから、台湾唐揚げ（鹽酥雞）や豆花まで、一度に楽しめます。",
+                card2_title: "伝統と現代のステージ",
+                card2_desc: "日本の和太鼓チームと台湾の電音三太子の夢の共演をはじめ、日台のインディーズバンドによる熱いライブを開催します。",
+                card3_title: "工芸・浴衣体験",
+                card3_desc: "浴衣のレンタル撮影、和傘の絵付け、台湾の藍染ワークショップなど、思い出に残る手作り体験をご用意しています。",
+                omikuji_title: "日台ラッキーおみくじ",
+                omikuji_subtitle: "下のボタンを押して、今日の祭典の運勢を占ってみましょう！",
+                omikuji_btn: "おみくじを引く",
+                omikuji_btn_again: "もう一度引く",
+                result_label: "あなたの運勢",
+                lucky_food_label: "おすすめ屋台グルメ：",
+                info_title: "開催概要",
+                info_date_label: "開催日程",
+                info_date_val: "2026年12月26日 - 12月27日",
+                info_loc_label: "会場",
+                info_loc_val: "台北・中正紀念堂 両庁院芸文広場",
+                info_ticket_label: "入場料",
+                info_ticket_val: "入場無料（一部ワークショップは材料費がかかります）",
+                footer_title: "日台文化祭 2026 実行委員会",
+                footer_copy: "© 2026 日台文化祭 / 台日文化祭. All rights reserved.",
+                // 集點活動日文文字
+                stamp_title: "インタラクティブ地図 ＆ 重ね捺しスタンプ",
+                stamp_subtitle: "左の地図の4つのスポットをタップして見学スタンプを押すと、右のポストカードが少しずつ完成します！",
+                map_guide: "🗺️ 地図のスポットをタップしてスタンプを押す",
+                canvas_guide: "🎨 重ね捺しポストカード（全4層）",
+                stamp_progress_label: "現在の達成状況",
+                stamp_food: "1. グルメ市場",
+                stamp_stage: "2. ステージ公演",
+                stamp_craft: "3. 工芸体験",
+                stamp_omikuji: "4. おみくじ体験",
+                stamp_done: "済",
+                reward_title: "コンプリート！ポストカードが完成しました！",
+                reward_desc: "総合案内のスタッフにこの画面を見せると、「2026 日台文化祭限定ポストカード＆ステッカー」をプレゼント！",
+                stamp_reset: "地図とスタンプをリセット（テスト用）"
+            }
+        };
+
+        // 籤詩資料庫
+        const fortunes = [
+            {
+                rank: { zh: "大吉", ja: "大吉" },
+                text: {
+                    zh: "今天是充滿驚喜與好運的一天！在祭典中可能會遇到意想不到的好緣分或限定美食。",
+                    ja: "今日は驚きと幸運に満ちた一日！お祭りで素敵なご縁や限定グルメに出会える予感です。"
+                },
+                food: { zh: "珍珠奶茶 ＋ 章魚燒", ja: "タピオカミルクティー ＋ たこ焼き" }
+            },
+            {
+                rank: { zh: "中吉", ja: "中吉" },
+                text: {
+                    zh: "平穩且愉快的一天，適合與朋友一起逛逛工藝市集，說不定能找到喜歡的手作小物。",
+                    ja: "穏やかで楽しい一日。友達と工芸マーケットを巡ると、お気に入りの手作り雑貨が見つかるかも。"
+                },
+                food: { zh: "鹽酥雞 ＋ 抹茶霜淇淋", ja: "台湾唐揚げ（鹽酥雞） ＋ 抹茶ソフト" }
+            },
+            {
+                rank: { zh: "小吉", ja: "小吉" },
+                text: {
+                    zh: "放慢腳步欣賞舞台表演，音樂與太鼓的節奏會為您帶來滿滿的新能量！",
+                    ja: "ゆっくりステージ公演を楽しんでみてください。音楽と和太鼓のリズムが新しい元気をくれます！"
+                },
+                food: { zh: "古早味豆花 ＋ 鯛魚燒", ja: "伝統豆花（トウファ） ＋ たい焼き" }
+            }
+        ];
+
+        // 集點卡狀態與順序設定
+        const stampOrder = ['food', 'stage', 'craft', 'omikuji'];
+        const stampState = { food: false, stage: false, craft: false, omikuji: false };
+        const stampEmoji = { food: '🍜', stage: '🥁', craft: '👘', omikuji: '🏺' };
+        let mazeToastTimer = null;
+
+        // 切換語言函式
+        function toggleLanguage() {
+            currentLang = currentLang === 'zh' ? 'ja' : 'zh';
+            document.documentElement.lang = currentLang === 'zh' ? 'zh-Hant' : 'ja';
+
+            // 更新語言切換按鈕顯示
+            document.getElementById('lang-icon').textContent = currentLang === 'zh' ? '🇯🇵' : '🇹🇼';
+            document.getElementById('lang-label').textContent = currentLang === 'zh' ? '日本語' : '繁體中文';
+
+            // 更新所有標記 data-i18n 的文字
+            const dict = translations[currentLang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) {
+                    el.innerHTML = dict[key];
+                }
+            });
+
+            // 更新抽籤按鈕文字與已抽出的結果
+            const drawBtn = document.getElementById('draw-btn');
+            if (currentFortuneIndex !== null) {
+                drawBtn.textContent = dict.omikuji_btn_again;
+                renderFortune(currentFortuneIndex);
+            } else {
+                drawBtn.textContent = dict.omikuji_btn;
+            }
+        }
+
+        // 線上抽籤函式
+        function drawOmikuji() {
+            const box = document.getElementById('omikuji-box');
+            const btn = document.getElementById('draw-btn');
+            const resultDiv = document.getElementById('omikuji-result');
+
+            if (box.classList.contains('animate-shake')) return;
+
+            box.classList.add('animate-shake');
+            btn.disabled = true;
+            btn.classList.add('opacity-50', 'cursor-not-allowed');
+            resultDiv.classList.add('hidden');
+
+            setTimeout(() => {
+                box.classList.remove('animate-shake');
+                btn.disabled = false;
+                btn.classList.remove('opacity-50', 'cursor-not-allowed');
+
+                currentFortuneIndex = Math.floor(Math.random() * fortunes.length);
+                renderFortune(currentFortuneIndex);
+                resultDiv.classList.remove('hidden');
+                btn.textContent = translations[currentLang].omikuji_btn_again;
+
+                // 若前三關已解開，抽籤後自動完成第 4 關
+                if (!stampState.omikuji && stampState.food && stampState.stage && stampState.craft) {
+                    unlockAndStamp('omikuji');
+                }
+            }, 900);
+        }
+
+        // 渲染籤詩結果
+        function renderFortune(index) {
+            const fortune = fortunes[index];
+            document.getElementById('result-rank').textContent = fortune.rank[currentLang];
+            document.getElementById('result-text').textContent = fortune.text[currentLang];
+            document.getElementById('result-food').textContent = fortune.food[currentLang];
+        }
+
+        // 顯示迷宮提示訊息框 (Toast)
+        function showMazeToast(msgZh, msgJa) {
+            const toast = document.getElementById('maze-toast');
+            if (!toast) return;
+            toast.textContent = currentLang === 'zh' ? msgZh : msgJa;
+            toast.classList.remove('hidden');
+            clearTimeout(mazeToastTimer);
+            mazeToastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2600);
+        }
+
+        // 各關卡雙語解謎機關狀態與邏輯
+        let dialValues = [0, 0, 0];
+        let taikoInput = [];
+        let tileAngles = [90, 180, 270];
+        let kanjiInput = [];
+        let currentPuzzleType = null;
+        let currentSubStep = 1; // 每關皆有 2 個連續小關卡 (1 或 2)
+
+        // 更新彈窗內的階段進度指示器 (● ○)
+        function updateSubStepIndicator() {
+            const el = document.getElementById('puzzle-substep');
+            if (!el) return;
+            const s1 = currentSubStep >= 1 ? 'bg-tw-red border-tw-red' : 'bg-gray-200 border-gray-300';
+            const s2 = currentSubStep >= 2 ? 'bg-tw-red border-tw-red' : 'bg-gray-200 border-gray-300';
+            el.innerHTML = `
+                <span class="mr-1">${currentLang === 'zh' ? '階段' : '段階'}</span>
+                <span class="w-3 h-3 rounded-full border ${s1}"></span>
+                <span class="w-3 h-3 rounded-full border ${s2}"></span>
+            `;
+        }
+
+        // 打開精緻解謎機關彈窗 (進入第 1 小關)
+        function openPuzzleModal(type, subStep = 1) {
+            currentPuzzleType = type;
+            currentSubStep = subStep;
+
+            const modal = document.getElementById('puzzle-modal');
+            const emoji = document.getElementById('puzzle-emoji');
+            const title = document.getElementById('puzzle-title');
+            const badge = document.getElementById('puzzle-badge');
+            const question = document.getElementById('puzzle-question');
+            const stage = document.getElementById('puzzle-stage');
+            const feedback = document.getElementById('puzzle-feedback');
+
+            feedback.classList.add('hidden');
+            stage.innerHTML = '';
+            updateSubStepIndicator();
+
+            if (type === 'food') {
+                emoji.textContent = '🍜';
+                title.textContent = currentLang === 'zh' ? '第 1 關：美食迷室' : '第1関所：グルメの迷室';
+                if (subStep === 1) {
+                    // 小關卡 1-1：食材天平平衡秤 (目標重量 = 7)
+                    scaleWeight = 0;
+                    badge.textContent = currentLang === 'zh' ? '第一關：食材天平' : '第1段階：食材天秤';
+                    question.textContent = currentLang === 'zh'
+                        ? '右邊砝碼重「7」，請點擊下方食材放入左邊托盤，讓天平剛好達到平衡！'
+                        : '右の分銅は「7」。下の食材を左の皿に載せて、ちょうど釣り合わせよう！';
+
+                    stage.innerHTML = `
+                        <div class="relative w-full py-6 mb-4 bg-white rounded-2xl border border-gray-200 flex flex-col items-center">
+                            <div id="scale-beam" class="w-4/5 h-2 bg-jp-indigo rounded-full flex justify-between items-center transition-transform duration-300" style="transform: rotate(-14deg);">
+                                <div class="w-16 h-12 -mt-12 bg-amber-100 border-2 border-festival-gold rounded-b-xl flex flex-col items-center justify-center shadow">
+                                    <span class="text-xs font-bold text-gray-500">${currentLang === 'zh' ? '左' : '左'}</span>
+                                    <span id="scale-left-val" class="text-lg font-bold text-tw-red">0</span>
+                                </div>
+                                <div class="w-16 h-12 -mt-12 bg-gray-100 border-2 border-jp-indigo rounded-b-xl flex flex-col items-center justify-center shadow">
+                                    <span class="text-xs font-bold text-gray-500">${currentLang === 'zh' ? '目標' : '目標'}</span>
+                                    <span class="text-lg font-bold text-jp-indigo">7</span>
+                                </div>
+                            </div>
+                            <div class="w-0 h-0 border-l-[12px] border-l-transparent border-r-[12px] border-r-transparent border-b-[20px] border-b-jp-indigo mt-1"></div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 mb-3">
+                            <button onclick="addScaleWeight(3)" class="py-3 rounded-xl bg-white border-2 border-festival-gold hover:bg-amber-50 font-bold text-sm shadow-sm active:scale-95 transition">🐙 +3</button>
+                            <button onclick="addScaleWeight(2)" class="py-3 rounded-xl bg-white border-2 border-festival-gold hover:bg-amber-50 font-bold text-sm shadow-sm active:scale-95 transition">🍡 +2</button>
+                            <button onclick="addScaleWeight(1)" class="py-3 rounded-xl bg-white border-2 border-festival-gold hover:bg-amber-50 font-bold text-sm shadow-sm active:scale-95 transition">🍵 +1</button>
+                        </div>
+                        <button onclick="resetScale()" class="w-full py-2 text-xs text-gray-500 hover:text-tw-red underline">${currentLang === 'zh' ? '清空托盤重來' : '皿を空にする'}</button>
+                    `;
+                } else {
+                    // 小關卡 1-2：拉麵食材依序下鍋
+                    ramenStep = 0;
+                    badge.textContent = currentLang === 'zh' ? '第二關：職人煮麵' : '第2段階：ラーメン作り';
+                    question.innerHTML = currentLang === 'zh'
+                        ? '依照「湯底 → 麵條 → 叉燒 → 蔥花」的順序，點擊食材依序下鍋完成拉麵！<div id="ramen-pot-status" class="mt-2 py-1.5 bg-white rounded-lg border border-festival-gold text-center text-xs font-bold text-tw-red">進度：0 / 4</div>'
+                        : '「スープ → 麺 → チャーシュー → ネギ」の順に鍋へ入れてラーメンを完成させよう！<div id="ramen-pot-status" class="mt-2 py-1.5 bg-white rounded-lg border border-festival-gold text-center text-xs font-bold text-tw-red">進行：0 / 4</div>';
+                    stage.innerHTML = `
+                        <div class="grid grid-cols-2 gap-3">
+                            <button onclick="addRamenIng('noodle', this)" class="py-4 rounded-2xl bg-white border-2 border-gray-200 hover:border-tw-red font-bold text-base shadow-sm active:scale-95 transition">🍜 ${currentLang === 'zh' ? '麵條' : '麺'}</button>
+                            <button onclick="addRamenIng('green', this)" class="py-4 rounded-2xl bg-white border-2 border-gray-200 hover:border-tw-red font-bold text-base shadow-sm active:scale-95 transition">🌿 ${currentLang === 'zh' ? '蔥花' : 'ネギ'}</button>
+                            <button onclick="addRamenIng('soup', this)" class="py-4 rounded-2xl bg-white border-2 border-gray-200 hover:border-tw-red font-bold text-base shadow-sm active:scale-95 transition">🥣 ${currentLang === 'zh' ? '湯底' : 'スープ'}</button>
+                            <button onclick="addRamenIng('meat', this)" class="py-4 rounded-2xl bg-white border-2 border-gray-200 hover:border-tw-red font-bold text-base shadow-sm active:scale-95 transition">🥩 ${currentLang === 'zh' ? '叉燒' : 'チャーシュー'}</button>
+                        </div>
+                    `;
+                }
+            } else if (type === 'stage') {
+                emoji.textContent = '🥁';
+                title.textContent = currentLang === 'zh' ? '第 2 關：太鼓密室' : '第2関所：和太鼓の密室';
+                if (subStep === 1) {
+                    // 小關卡 2-1：記憶閃光太鼓 (Simon Says)
+                    badge.textContent = currentLang === 'zh' ? '第一關：閃光記憶陣' : '第1段階：光る太鼓記憶';
+                    question.textContent = currentLang === 'zh'
+                        ? '按下「播放示範」後，記住 3 個太鼓閃亮的順序，再用滑鼠依序點出來！'
+                        : '「再生」を押して光る順番を記憶し、同じ順番で太鼓をタップしよう！';
+
+                    stage.innerHTML = `
+                        <div class="grid grid-cols-3 gap-3 mb-4">
+                            <button id="simon-0" onclick="hitSimon(0)" class="h-20 rounded-full bg-red-800/80 text-white font-bold text-xl border-4 border-white shadow-lg transition duration-150">●</button>
+                            <button id="simon-1" onclick="hitSimon(1)" class="h-20 rounded-full bg-blue-900/80 text-white font-bold text-xl border-4 border-white shadow-lg transition duration-150">○</button>
+                            <button id="simon-2" onclick="hitSimon(2)" class="h-20 rounded-full bg-yellow-600/80 text-white font-bold text-xl border-4 border-white shadow-lg transition duration-150">●●</button>
+                        </div>
+                        <button onclick="playSimonSequence()" class="w-full py-3 rounded-xl bg-jp-indigo hover:bg-blue-900 text-white font-bold shadow transition">
+                            ${currentLang === 'zh' ? '▶️ 播放示範順序' : '▶️ デモを再生'}
+                        </button>
+                    `;
+                } else {
+                    // 小關卡 2-2：滑動節奏連擊
+                    rhythmHits = 0;
+                    badge.textContent = currentLang === 'zh' ? '第二關：節奏連擊' : '第2段階：リズム連打';
+                    question.textContent = currentLang === 'zh'
+                        ? '趁紅球移動進中間「金色圈圈」時點擊擊鼓按鈕，成功連擊 3 次即可過關！'
+                        : '赤い玉が中央の「金色の枠」に入った瞬間にボタンを押して、3回成功させよう！';
+                    stage.innerHTML = `
+                        <div class="text-center text-xs font-bold text-jp-indigo mb-2" id="rhythm-score">${currentLang === 'zh' ? '成功次數：0 / 3' : '成功：0 / 3'}</div>
+                        <div class="relative w-full h-14 bg-gray-900 rounded-2xl overflow-hidden border-2 border-jp-indigo mb-4 flex items-center">
+                            <div class="absolute left-[40%] w-[20%] h-full bg-festival-gold/30 border-x-2 border-festival-gold"></div>
+                            <div id="rhythm-ball" class="absolute w-8 h-8 rounded-full bg-tw-red border-2 border-white shadow-lg" style="left: 0%;"></div>
+                        </div>
+                        <button onclick="hitRhythmBall()" class="w-full py-4 rounded-2xl bg-tw-red hover:bg-red-700 text-white font-bold text-lg shadow-lg active:scale-95 transition">
+                            ${currentLang === 'zh' ? '🥁 看準時機擊鼓！' : '🥁 タイミングよく叩く！'}
+                        </button>
+                    `;
+                    setTimeout(startRhythmLoop, 50);
+                }
+            } else if (type === 'craft') {
+                emoji.textContent = '👘';
+                title.textContent = currentLang === 'zh' ? '第 3 關：工藝暗門' : '第3関所：工芸の隠し扉';
+                if (subStep === 1) {
+                    // 小關卡 3-1：藍染鏡像對稱畫板
+                    mirrorUser = [false, false, false, false, false, false];
+                    badge.textContent = currentLang === 'zh' ? '第一關：對稱鏡像' : '第1段階：対称模様';
+                    question.textContent = currentLang === 'zh'
+                        ? '觀察左半邊的藍染圖案，點擊右半邊的空白格，畫出完全左右對稱的圖案！'
+                        : '左の藍染模様を見て、右のマスをタップして左右対称の模様を作ろう！';
+
+                    stage.innerHTML = `
+                        <div class="flex justify-center items-center space-x-3 mb-4">
+                            <!-- 左半邊範本 (3x2) -->
+                            <div class="grid grid-cols-2 gap-1.5 p-2 bg-white rounded-xl border-2 border-gray-300">
+                                <div class="w-9 h-9 rounded bg-jp-indigo"></div>
+                                <div class="w-9 h-9 rounded bg-gray-100"></div>
+                                <div class="w-9 h-9 rounded bg-gray-100"></div>
+                                <div class="w-9 h-9 rounded bg-jp-indigo"></div>
+                                <div class="w-9 h-9 rounded bg-jp-indigo"></div>
+                                <div class="w-9 h-9 rounded bg-jp-indigo"></div>
+                            </div>
+                            <div class="h-28 w-0.5 bg-festival-gold"></div>
+                            <!-- 右半邊畫布 (3x2) -->
+                            <div class="grid grid-cols-2 gap-1.5 p-2 bg-white rounded-xl border-2 border-festival-gold">
+                                ${[0, 1, 2, 3, 4, 5].map(i => `
+                                    <button id="mirror-${i}" onclick="toggleMirrorCell(${i})" class="w-9 h-9 rounded bg-gray-100 border border-gray-300 transition"></button>
+                                `).join('')}
+                            </div>
+                        </div>
+                        <button onclick="verifyMirror()" class="w-full py-3 rounded-xl bg-tw-red hover:bg-red-700 text-white font-bold shadow transition">
+                            ${currentLang === 'zh' ? '驗證對稱圖案' : '対称か確認する'}
+                        </button>
+                    `;
+                } else {
+                    // 小關卡 3-2：滑桿調色盤混色 (使用者喜歡，完整保留！)
+                    badge.textContent = currentLang === 'zh' ? '第二關：藍染調色' : '第2段階：藍染調合';
+                    question.textContent = currentLang === 'zh'
+                        ? '請拖曳下方「藍色」與「黃色」染料滑桿，把左邊的染布調成與右邊相同的翠綠色！'
+                        : '青と黄のスライダーを動かして、左の布を右と同じエメラルドグリーンに調合せよ！';
+                    stage.innerHTML = `
+                        <div class="flex justify-center items-center space-x-6 mb-5">
+                            <div class="text-center">
+                                <div id="mix-preview" class="w-20 h-20 rounded-2xl border-4 border-white shadow-md mx-auto mb-1" style="background-color: rgb(180, 180, 180);"></div>
+                                <span class="text-xs font-bold text-gray-500">${currentLang === 'zh' ? '你的染布' : '現在の色'}</span>
+                            </div>
+                            <span class="text-2xl font-bold text-jp-indigo">＝</span>
+                            <div class="text-center">
+                                <div class="w-20 h-20 rounded-2xl border-4 border-festival-gold shadow-md mx-auto mb-1" style="background-color: rgb(30, 160, 110);"></div>
+                                <span class="text-xs font-bold text-jp-indigo">${currentLang === 'zh' ? '目標顏色' : '目標の色'}</span>
+                            </div>
+                        </div>
+                        <div class="space-y-3 mb-4">
+                            <div class="flex items-center space-x-3">
+                                <span class="text-xs font-bold text-blue-800 w-12">${currentLang === 'zh' ? '藍染' : '藍'}</span>
+                                <input id="slider-blue" type="range" min="0" max="200" value="40" oninput="updateColorMix()" class="flex-1 accent-blue-700 cursor-pointer">
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <span class="text-xs font-bold text-yellow-700 w-12">${currentLang === 'zh' ? '金黃' : '黄'}</span>
+                                <input id="slider-yellow" type="range" min="0" max="200" value="40" oninput="updateColorMix()" class="flex-1 accent-yellow-500 cursor-pointer">
+                            </div>
+                        </div>
+                        <button onclick="verifyColorMix()" class="w-full py-3 rounded-xl bg-tw-red hover:bg-red-700 text-white font-bold shadow transition">
+                            ${currentLang === 'zh' ? '完成調色' : '調合を完了する'}
+                        </button>
+                    `;
+                    setTimeout(updateColorMix, 30);
+                }
+            } else if (type === 'omikuji') {
+                emoji.textContent = '🏺';
+                title.textContent = currentLang === 'zh' ? '最終關：終極籤閣' : '最終関所：おみくじの間';
+                if (subStep === 1) {
+                    // 小關卡 4-1：滑動拼圖 (2x2 木牌排序：台 日 祭 [空])
+                    slideBoard = ['日', '空', '祭', '台'];
+                    badge.textContent = currentLang === 'zh' ? '第一關：木牌滑動陣' : '第1段階：スライドパズル';
+                    question.textContent = currentLang === 'zh'
+                        ? '點擊空白格旁邊的木牌來滑動交換，將上方排成「台・日」、左下排成「祭」！'
+                        : '空きマスの隣の木札をタップして動かし、上段を「台・日」、左下を「祭」に揃えよう！';
+
+                    stage.innerHTML = `
+                        <div class="grid grid-cols-2 gap-3 max-w-[200px] mx-auto mb-3" id="slide-grid"></div>
+                    `;
+                    setTimeout(renderSlideBoard, 20);
+                } else {
+                    // 小關卡 4-2：2x2 連動燈籠點燈陣 (使用者喜歡，完整保留！)
+                    lanternState = [true, false, false, false];
+                    badge.textContent = currentLang === 'zh' ? '第二關：點亮燈籠' : '第2段階：提灯点灯';
+                    question.textContent = currentLang === 'zh'
+                        ? '點擊任何一盞燈籠，會同時切換「它自己」與「相鄰燈籠」的開關！請讓 4 盞燈籠全部同時亮起：'
+                        : '提灯をタップすると、その提灯と「隣り合う提灯」の明暗が反転します。4つ全て点灯させよ！';
+                    stage.innerHTML = `
+                        <div class="grid grid-cols-2 gap-4 max-w-[220px] mx-auto mb-3" id="lantern-grid">
+                            ${[0, 1, 2, 3].map(i => `
+                                <button onclick="toggleLantern(${i})" id="lantern-${i}" class="h-20 rounded-2xl border-4 text-4xl flex items-center justify-center shadow-lg transition duration-200 active:scale-95">
+                                    🏮
+                                </button>
+                            `).join('')}
+                        </div>
+                    `;
+                    setTimeout(renderLanterns, 20);
+                }
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        // 進入同一關卡的第二小關，或在最後一小關成功後解鎖印章
+        function proceedOrFinish(type, nextMsgZh, nextMsgJa, finalMsgZh, finalMsgJa) {
+            if (currentSubStep === 1) {
+                showPuzzleFeedback(true, nextMsgZh, nextMsgJa, () => openPuzzleModal(type, 2));
+            } else {
+                showPuzzleFeedback(true, finalMsgZh, finalMsgJa, () => {
+                    closePuzzleModal();
+                    unlockAndStamp(type);
+                });
+            }
+        }
+
+        // 顯示過關或錯誤回饋
+        function showPuzzleFeedback(isSuccess, msgZh, msgJa, callback = null) {
+            const feedback = document.getElementById('puzzle-feedback');
+            feedback.classList.remove('hidden', 'bg-green-100', 'text-green-800', 'bg-red-100', 'text-red-700');
+            if (isSuccess) {
+                feedback.classList.add('bg-green-100', 'text-green-800');
+                feedback.textContent = currentLang === 'zh' ? msgZh : msgJa;
+                setTimeout(() => {
+                    if (callback) callback();
+                }, 850);
+            } else {
+                feedback.classList.add('bg-red-100', 'text-red-700');
+                feedback.textContent = currentLang === 'zh' ? msgZh : msgJa;
+            }
+        }
+
+        // 第二小關選擇題檢查
+        function checkSubPuzzleAnswer(type, isCorrect, btnEl) {
+            if (isCorrect) {
+                btnEl.classList.remove('border-gray-200', 'bg-white');
+                btnEl.classList.add('border-green-500', 'bg-green-50', 'text-green-800');
+                proceedOrFinish(
+                    type,
+                    '✅ 通過第一階段！', '✅ 第1段階クリア！',
+                    '🎉 兩階段全數突破！結界解除並蓋章！', '🎉 全段階クリア！結界が解除されました！'
+                );
+            } else {
+                btnEl.classList.remove('border-gray-200');
+                btnEl.classList.add('border-red-400', 'bg-red-50', 'text-red-700');
+                showPuzzleFeedback(false, '❌ 答錯了喔，再想想看！', '❌ 残念！もう一度考えてみよう！');
+            }
+        }
+
+        // 機關 1 函式
+        // --- 全新滑鼠互動機關邏輯 ---
+        // 1-1：食材天平
+        let scaleWeight = 0;
+        function addScaleWeight(w) {
+            scaleWeight += w;
+            document.getElementById('scale-left-val').textContent = scaleWeight;
+            const beam = document.getElementById('scale-beam');
+            const diff = Math.max(-15, Math.min(15, (scaleWeight - 7) * 3));
+            beam.style.transform = `rotate(${diff}deg)`;
+            if (scaleWeight === 7) {
+                proceedOrFinish('food', '⚖️ 完美平衡！進入第二小關...', '⚖️ 完璧に釣り合った！第2段階へ...', '', '');
+            } else if (scaleWeight > 7) {
+                showPuzzleFeedback(false, '❌ 太重了！請點「清空托盤重來」。', '❌ 重すぎます！やり直してください。');
+            }
+        }
+        function resetScale() {
+            scaleWeight = 0;
+            document.getElementById('scale-left-val').textContent = '0';
+            document.getElementById('scale-beam').style.transform = 'rotate(-14deg)';
+            document.getElementById('puzzle-feedback').classList.add('hidden');
+        }
+
+        // 1-2：職人煮麵
+        let ramenStep = 0;
+        function addRamenIng(ing, btn) {
+            const order = ['soup', 'noodle', 'meat', 'green'];
+            if (ing === order[ramenStep]) {
+                ramenStep++;
+                btn.classList.add('bg-green-100', 'border-green-500', 'opacity-60');
+                btn.disabled = true;
+                document.getElementById('ramen-pot-status').textContent = `${currentLang === 'zh' ? '進度' : '進行'}：${ramenStep} / 4`;
+                if (ramenStep === 4) {
+                    proceedOrFinish('food', '', '', '🍜 香噴噴拉麵完成！結界解除！', '🍜 ラーメン完成！結界解除！');
+                }
+            } else {
+                showPuzzleFeedback(false, '❌ 順序錯了！要照「湯底→麵→叉燒→蔥花」喔。', '❌ 順番が違います！');
+            }
+        }
+
+        // 2-1：閃光記憶太鼓 (Simon Says)
+        let simonSeq = [0, 2, 1];
+        let simonInput = [];
+        let isSimonPlaying = false;
+        function playSimonSequence() {
+            if (isSimonPlaying) return;
+            isSimonPlaying = true;
+            simonInput = [];
+            simonSeq.forEach((idx, i) => {
+                setTimeout(() => {
+                    const el = document.getElementById(`simon-${idx}`);
+                    if (!el) return;
+                    el.classList.add('scale-110', 'ring-4', 'ring-festival-gold', 'brightness-150');
+                    setTimeout(() => el.classList.remove('scale-110', 'ring-4', 'ring-festival-gold', 'brightness-150'), 420);
+                }, i * 650 + 200);
+            });
+            setTimeout(() => { isSimonPlaying = false; }, simonSeq.length * 650 + 300);
+        }
+        function hitSimon(idx) {
+            if (isSimonPlaying) return;
+            const el = document.getElementById(`simon-${idx}`);
+            if (el) {
+                el.classList.add('scale-95', 'brightness-125');
+                setTimeout(() => el.classList.remove('scale-95', 'brightness-125'), 150);
+            }
+            simonInput.push(idx);
+            const step = simonInput.length;
+            if (simonInput[step - 1] !== simonSeq[step - 1]) {
+                simonInput = [];
+                showPuzzleFeedback(false, '❌ 順序記錯了！請再按一次播放示範。', '❌ 違います！もう一度再生して確認しよう。');
+                return;
+            }
+            if (step === simonSeq.length) {
+                proceedOrFinish('stage', '🥁 記憶力超群！進入第二小關...', '🥁 素晴らしい記憶力！第2段階へ...', '', '');
+            }
+        }
+
+        // 2-2：滑動節奏連擊
+        let rhythmTimer = null;
+        let rhythmPos = 0;
+        let rhythmDir = 1;
+        let rhythmHits = 0;
+        function startRhythmLoop() {
+            if (rhythmTimer) clearInterval(rhythmTimer);
+            rhythmPos = 0;
+            rhythmDir = 1;
+            rhythmTimer = setInterval(() => {
+                const ball = document.getElementById('rhythm-ball');
+                if (!ball) { clearInterval(rhythmTimer); return; }
+                rhythmPos += rhythmDir * 2.8;
+                if (rhythmPos >= 92) rhythmDir = -1;
+                if (rhythmPos <= 0) rhythmDir = 1;
+                ball.style.left = `${rhythmPos}%`;
+            }, 25);
+        }
+        function hitRhythmBall() {
+            if (rhythmPos >= 34 && rhythmPos <= 60) {
+                rhythmHits++;
+                document.getElementById('rhythm-score').textContent = `${currentLang === 'zh' ? '成功次數' : '成功'}：${rhythmHits} / 3`;
+                if (rhythmHits >= 3) {
+                    clearInterval(rhythmTimer);
+                    proceedOrFinish('stage', '', '', '🎉 節奏感滿分！結界解除並蓋章！', '🎉 リズム感抜群！結界解除！');
+                }
+            } else {
+                showPuzzleFeedback(false, '❌ 沒打在金色區域內，再抓準一點！', '❌ 金色の枠で押してね！');
+            }
+        }
+
+        // 3-1：藍染鏡像對稱畫板
+        let mirrorUser = [false, false, false, false, false, false];
+        function toggleMirrorCell(i) {
+            mirrorUser[i] = !mirrorUser[i];
+            const el = document.getElementById(`mirror-${i}`);
+            if (el) {
+                el.classList.toggle('bg-jp-indigo', mirrorUser[i]);
+                el.classList.toggle('bg-gray-100', !mirrorUser[i]);
+            }
+        }
+        function verifyMirror() {
+            // 左半邊是 [true, false, false, true, true, true]，左右鏡像後的右半邊應為：
+            const answer = [false, true, true, false, true, true];
+            if (mirrorUser.every((v, i) => v === answer[i])) {
+                proceedOrFinish('craft', '✨ 完美對稱！進入藍染調色...', '✨ 完璧な対称！次は調合へ...', '', '');
+            } else {
+                showPuzzleFeedback(false, '❌ 還沒有完全左右對稱喔，再檢查一下！', '❌ まだ左右対称ではありません！');
+            }
+        }
+
+        // 4-1：2x2 木牌滑動拼圖
+        let slideBoard = ['日', '空', '祭', '台'];
+        function renderSlideBoard() {
+            const grid = document.getElementById('slide-grid');
+            if (!grid) return;
+            grid.innerHTML = slideBoard.map((ch, i) => ch === '空'
+                ? `<div class="h-20 rounded-2xl bg-gray-200/70 border-2 border-dashed border-gray-400"></div>`
+                : `<button onclick="moveSlide(${i})" class="h-20 rounded-2xl bg-white border-4 border-festival-gold text-3xl font-bold text-jp-indigo shadow-md active:scale-95 transition">${ch}</button>`
+            ).join('');
+        }
+        function moveSlide(i) {
+            const emptyIdx = slideBoard.indexOf('空');
+            const adj = { 0: [1, 2], 1: [0, 3], 2: [0, 3], 3: [1, 2] };
+            if (adj[i].includes(emptyIdx)) {
+                [slideBoard[i], slideBoard[emptyIdx]] = [slideBoard[emptyIdx], slideBoard[i]];
+                renderSlideBoard();
+                if (slideBoard.join('') === '台日祭空') {
+                    proceedOrFinish('omikuji', '🎊 排列完成！進入最後的點燈陣...', '🎊 完成！最後の提灯点灯へ...', '', '');
+                }
+            }
+        }
+
+        // 3-2：滑桿調色盤
+        function updateColorMix() {
+            const b = parseInt(document.getElementById('slider-blue')?.value || 40);
+            const y = parseInt(document.getElementById('slider-yellow')?.value || 40);
+            const preview = document.getElementById('mix-preview');
+            if (preview) {
+                // 模擬藍色與黃色混合成翠綠色
+                const r = Math.max(0, Math.round(160 - b * 0.7 - y * 0.2));
+                const g = Math.min(220, Math.round(40 + y * 0.7 + b * 0.3));
+                const bl = Math.min(220, Math.round(30 + b * 0.6));
+                preview.style.backgroundColor = `rgb(${r}, ${g}, ${bl})`;
+            }
+        }
+        function verifyColorMix() {
+            const b = parseInt(document.getElementById('slider-blue')?.value || 0);
+            const y = parseInt(document.getElementById('slider-yellow')?.value || 0);
+            if (b >= 110 && b <= 160 && y >= 110 && y <= 160) {
+                proceedOrFinish('craft', '', '', '🎉 調色非常精準！結界解除並蓋章！', '🎉 見事な調合！結界が解除されました！');
+            } else {
+                showPuzzleFeedback(false, '❌ 顏色還不夠接近目標綠色喔，再調整一下滑桿！', '❌ まだ少し色が違います。調整してみよう！');
+            }
+        }
+
+        // 4-2：2x2 連動燈籠點燈陣
+        let lanternState = [true, false, false, false];
+        function renderLanterns() {
+            lanternState.forEach((isOn, i) => {
+                const el = document.getElementById(`lantern-${i}`);
+                if (!el) return;
+                if (isOn) {
+                    el.className = 'h-20 rounded-2xl border-4 border-festival-gold bg-amber-100 text-4xl flex items-center justify-center shadow-[0_0_20px_rgba(212,175,55,0.8)] transition duration-200 active:scale-95';
+                } else {
+                    el.className = 'h-20 rounded-2xl border-4 border-gray-500 bg-jp-indigo/90 text-4xl opacity-40 grayscale flex items-center justify-center shadow-inner transition duration-200 active:scale-95';
+                }
+            });
+        }
+        function toggleLantern(idx) {
+            const map = { 0: [0, 1, 2], 1: [1, 0, 3], 2: [2, 0, 3], 3: [3, 1, 2] };
+            map[idx].forEach(k => lanternState[k] = !lanternState[k]);
+            renderLanterns();
+            if (lanternState.every(Boolean)) {
+                proceedOrFinish('omikuji', '', '', '🎉 燈火通明！恭喜完成全部密室逃脫！', '🎉 全ての提灯が点灯！脱出成功おめでとう！');
+            }
+        }
+
+        // 關閉解謎彈窗
+        function closePuzzleModal() {
+            if (rhythmTimer) { clearInterval(rhythmTimer); rhythmTimer = null; }
+            document.getElementById('puzzle-modal').classList.add('hidden');
+        }
+
+        // 檢查答案
+        function checkPuzzleAnswer(type, isCorrect, btnEl) {
+            const feedback = document.getElementById('puzzle-feedback');
+            feedback.classList.remove('hidden', 'bg-green-100', 'text-green-800', 'bg-red-100', 'text-red-700');
+
+            if (isCorrect) {
+                btnEl.classList.remove('border-gray-200', 'bg-white');
+                btnEl.classList.add('border-green-500', 'bg-green-50', 'text-green-800');
+                feedback.classList.add('bg-green-100', 'text-green-800');
+                feedback.textContent = currentLang === 'zh' ? '🎉 答對了！結界解除，正在為您蓋章...' : '🎉 正解！結界が解除され、スタンプを押しています...';
+                setTimeout(() => {
+                    closePuzzleModal();
+                    unlockAndStamp(type);
+                }, 900);
+            } else {
+                btnEl.classList.remove('border-gray-200');
+                btnEl.classList.add('border-red-400', 'bg-red-50', 'text-red-700');
+                feedback.classList.add('bg-red-100', 'text-red-700');
+                feedback.textContent = currentLang === 'zh' ? '❌ 答錯了喔，再想想看！' : '❌ 残念！もう一度考えてみよう！';
+            }
+        }
+
+        // 點擊地圖點位：先檢查是否解鎖，已解鎖則開啟解謎彈窗
+        function collectStamp(type) {
+            if (stampState[type]) return;
+
+            // 檢查順序是否已解鎖（密室逃脫邏輯）
+            const idx = stampOrder.indexOf(type);
+            if (idx > 0) {
+                const prevType = stampOrder[idx - 1];
+                if (!stampState[prevType]) {
+                    showMazeToast(
+                        `結界未開！請先解開第 ${idx} 關喔`,
+                        `結界が閉じています！先に第${idx}関所をクリアしてください`
+                    );
+                    return;
+                }
+            }
+
+            // 開啟對應的解謎小關卡
+            openPuzzleModal(type);
+        }
+
+        // 答對謎題後實際執行蓋章與解鎖下一關
+        function unlockAndStamp(type) {
+            if (stampState[type]) return;
+            const idx = stampOrder.indexOf(type);
+            stampState[type] = true;
+
+            // 更新當前點位外觀
+            const icon = document.getElementById(`stamp-icon-${type}`);
+            const badge = document.getElementById(`stamp-badge-${type}`);
+            icon.classList.remove('map-pin-pulse', 'bg-white');
+            icon.classList.add('bg-red-50', 'scale-95', 'opacity-90');
+            badge.classList.remove('hidden');
+
+            // 隱藏空白提示並疊印對應 SVG 圖層
+            const emptyHint = document.getElementById('empty-hint');
+            if (emptyHint) emptyHint.style.opacity = '0';
+            const layer = document.getElementById(`layer-${type}`);
+            if (layer) layer.classList.add('active');
+
+            // 解鎖下一關卡與迷宮通道
+            if (idx < stampOrder.length - 1) {
+                const nextType = stampOrder[idx + 1];
+                const nextBtn = document.getElementById(`stamp-btn-${nextType}`);
+                const nextIcon = document.getElementById(`stamp-icon-${nextType}`);
+                const gate = document.getElementById(`gate-${nextType}`);
+                const path = document.getElementById(`maze-path-${idx + 1}`);
+
+                if (gate) gate.style.opacity = '0';
+                if (path) {
+                    path.style.opacity = '1';
+                    path.style.stroke = '#D4AF37';
+                }
+                if (nextBtn) {
+                    nextBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                }
+                if (nextIcon) {
+                    nextIcon.textContent = stampEmoji[nextType];
+                    nextIcon.classList.remove('bg-gray-200', 'border-gray-400');
+                    nextIcon.classList.add('bg-white', 'border-tw-red', 'map-pin-pulse');
+                }
+                showMazeToast(
+                    `第 ${idx + 1} 關突破！下一道結界已解除！`,
+                    `第${idx + 1}関所クリア！次の結界が解除されました！`
+                );
+            } else {
+                showMazeToast(
+                    `恭喜逃脫成功！完整明信片已合成！`,
+                    `脱出成功！ポストカードが完成しました！`
+                );
+            }
+
+            updateStampProgress();
+        }
+
+        // 更新集點進度條與獎勵顯示
+        function updateStampProgress() {
+            const total = 4;
+            const collected = Object.values(stampState).filter(Boolean).length;
+            const percent = (collected / total) * 100;
+
+            document.getElementById('stamp-count-text').textContent = `${collected} / ${total}`;
+            document.getElementById('stamp-progress-bar').style.width = `${percent}%`;
+
+            // 集滿 4 點顯示兌換獎勵區塊
+            const rewardBox = document.getElementById('stamp-reward-box');
+            if (collected === total) {
+                rewardBox.classList.remove('hidden');
+            } else {
+                rewardBox.classList.add('hidden');
+            }
+        }
+
+        // 重置集點卡（恢復成密室逃脫初始狀態）
+        function resetStamps() {
+            stampOrder.forEach((type, idx) => {
+                stampState[type] = false;
+                const btn = document.getElementById(`stamp-btn-${type}`);
+                const icon = document.getElementById(`stamp-icon-${type}`);
+                const badge = document.getElementById(`stamp-badge-${type}`);
+                const layer = document.getElementById(`layer-${type}`);
+
+                badge.classList.add('hidden');
+                if (layer) layer.classList.remove('active');
+
+                if (idx === 0) {
+                    btn.classList.remove('opacity-50', 'cursor-not-allowed');
+                    icon.textContent = stampEmoji[type];
+                    icon.classList.add('map-pin-pulse', 'bg-white', 'border-tw-red');
+                    icon.classList.remove('bg-red-50', 'scale-95', 'opacity-90');
+                } else {
+                    btn.classList.add('opacity-50', 'cursor-not-allowed');
+                    icon.textContent = '🔒';
+                    icon.classList.remove('map-pin-pulse', 'bg-white', 'border-tw-red', 'bg-red-50', 'scale-95', 'opacity-90');
+                    icon.classList.add('bg-gray-200', 'border-gray-400');
+
+                    const gate = document.getElementById(`gate-${type}`);
+                    if (gate) gate.style.opacity = '1';
+                    const path = document.getElementById(`maze-path-${idx}`);
+                    if (path) {
+                        path.style.opacity = '0.2';
+                        path.style.stroke = '#B8292F';
+                    }
+                }
+            });
+            const emptyHint = document.getElementById('empty-hint');
+            if (emptyHint) emptyHint.style.opacity = '0.35';
+            updateStampProgress();
+        }
+    </script>
+</body>
+</html>
